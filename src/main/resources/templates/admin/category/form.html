@@ -1,0 +1,21 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head><meta charset="UTF-8"><title>Category Form</title></head>
+<body>
+<h3>Category</h3>
+<form method="post" th:object="${form}">
+    <div>
+        <label>Tên</label>
+        <input th:field="*{name}">
+        <span style="color:red" th:errors="*{name}"></span>
+    </div>
+    <div>
+        <label>Mô tả</label>
+        <input th:field="*{description}">
+        <span style="color:red" th:errors="*{description}"></span>
+    </div>
+    <button type="submit">Lưu</button>
+    <a th:href="@{/admin/categories}">Hủy</a>
+</form>
+</body>
+</html>

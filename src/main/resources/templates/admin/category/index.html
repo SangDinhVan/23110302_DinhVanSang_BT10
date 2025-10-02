@@ -1,0 +1,22 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head><meta charset="UTF-8"><title>Categories</title></head>
+<body>
+<h3>Categories</h3>
+<a th:href="@{/admin/categories/new}">+ Thêm</a>
+<table border="1" cellpadding="6">
+    <tr><th>ID</th><th>Tên</th><th>Mô tả</th><th></th></tr>
+    <tr th:each="c : ${items}">
+        <td th:text="${c.id}"></td>
+        <td th:text="${c.name}"></td>
+        <td th:text="${c.description}"></td>
+        <td>
+            <a th:href="@{|/admin/categories/${c.id}/edit|}">Sửa</a>
+            <form th:action="@{|/admin/categories/${c.id}/delete|}" method="post" style="display:inline">
+                <button type="submit" onclick="return confirm('Xóa?')">Xóa</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

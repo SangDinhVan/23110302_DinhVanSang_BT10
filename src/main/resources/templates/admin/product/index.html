@@ -1,0 +1,23 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head><meta charset="UTF-8"><title>Products</title></head>
+<body>
+<h3>Products</h3>
+<a th:href="@{/admin/products/new}">+ Thêm</a>
+<table border="1" cellpadding="6">
+    <tr><th>ID</th><th>Tên</th><th>Giá</th><th>Category</th><th></th></tr>
+    <tr th:each="p : ${items}">
+        <td th:text="${p.id}"></td>
+        <td th:text="${p.name}"></td>
+        <td th:text="${#numbers.formatDecimal(p.price,1,'DEFAULT',2,'DEFAULT')}"></td>
+        <td th:text="${p.category != null ? p.category.name : ''}"></td>
+        <td>
+            <a th:href="@{|/admin/products/${p.id}/edit|}">Sửa</a>
+            <form th:action="@{|/admin/products/${p.id}/delete|}" method="post" style="display:inline">
+                <button type="submit" onclick="return confirm('Xóa?')">Xóa</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

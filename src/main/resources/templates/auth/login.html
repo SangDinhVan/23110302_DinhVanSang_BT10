@@ -1,0 +1,20 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head><meta charset="UTF-8"><title>Đăng nhập</title></head>
+<body>
+<h2>Đăng nhập</h2>
+<div th:if="${error}" th:text="${error}" style="color:red"></div>
+<form method="post" th:action="@{/login}">
+    <div>
+        <label>Username</label>
+        <input name="username" required>
+    </div>
+    <div>
+        <label>Password</label>
+        <input name="password" type="password" required>
+    </div>
+    <button type="submit">Đăng nhập</button>
+</form>
+<p>Tài khoản mẫu: admin/123 (ADMIN), user/123 (USER)</p>
+</body>
+</html>
